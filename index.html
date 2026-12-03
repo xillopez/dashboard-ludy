@@ -421,7 +421,7 @@ const allEvents = [
   // OUTUBRO 2026
   {month:10,day:13,label:"Teatro 1º, 2º, 5º e 6º · Nana para un soldado",icon:"🎭"},
   {month:10,day:27,label:"Recitado Carvalho Calero · 5 anos e 6º",icon:"📖"},
-  {month:10,day:26,endDay:30,label:"Semana do Samaín",icon:"🎃"},
+  {month:10,day:26,endDay:30,label:"Semana do Samaín",weekBar:"Semana do Samaín · 26–30 outubro",icon:"🎃"},
   {month:10,day:30,label:"Desfile do Samaín",icon:"🎃"},
 
   // NOVEMBRO 2026
@@ -433,7 +433,7 @@ const allEvents = [
   // DECEMBRO 2026
   {month:12,day:14,label:"Visita de Papá Noel",shortLabel:"Papá Noel",icon:"🎅"},
   {month:12,day:17,label:"Visita do Apalpador",shortLabel:"Apalpador",icon:"🌰"},
-  {month:12,day:17,label:"Cinema en galego · 1º, 2º e 3º de Primaria",shortLabel:"Cinema en galego · 1º–3º",icon:"🎬"},
+  {month:12,day:17,label:"Cinema en galego · 1º, 2º e 3º de Primaria",shortLabel:"Cinema en galego · 1º–3º",category:"blue",icon:"🎬"},
   {month:12,day:18,label:"Festa de Nadal da ANPA · pola tarde",shortLabel:"Festa da ANPA · tarde",icon:"🎄"},
   {month:12,day:21,label:"Festival de Nadal",icon:"🎄"},
 
@@ -485,7 +485,7 @@ allEvents.push(
   {month:11,day:2,label:"Día non lectivo de libre elección",icon:"📅"},
   {month:12,day:7,label:"Día do Ensino",icon:"📅"},
   {month:12,day:8,label:"Inmaculada Concepción",icon:"📅"},
-  {month:12,day:22,endMonth:1,endYear:2027,endDay:7,label:"Vacacións de Nadal",icon:"🎄"},
+  {month:12,day:22,endMonth:1,endYear:2027,endDay:7,label:"Vacacións de Nadal",weekBar:"Vacacións de Nadal",category:"yellow",icon:"🎄"},
   {month:3,day:19,label:"San Xosé",icon:"📅"}
 );
 const programs = [
@@ -503,7 +503,7 @@ allEvents.forEach(e=>{
   e.year = e.month >= 9 ? 2026 : 2027;
   e.start = new Date(e.year,e.month-1,e.day);
   e.finish = new Date(e.endYear || e.year,(e.endMonth || e.month)-1,e.endDay || e.day);
-  e.category = /Desfile do Samaín/.test(e.label) ? "orange" : /Excursión|Acampada/.test(e.label) ? "cyan" : /Ludylimpiadas/.test(e.label) ? "deep" : /Vendima|Samaín|Magosto|Festival|Festa de Nadal|Día da|Día de Rosalía|Maios|Letras|Día do Libro|Día Internacional/.test(e.label) ? "yellow" : /Teatro|Recitado|Concerto|Cinema|Visita/.test(e.label) ? "purple" : "gray";
+  e.category ||= /Desfile do Samaín/.test(e.label) ? "orange" : /Excursión|Acampada/.test(e.label) ? "cyan" : /Ludylimpiadas/.test(e.label) ? "deep" : /Vendima|Samaín|Magosto|Festival|Festa de Nadal|Día da|Día de Rosalía|Maios|Letras|Día do Libro|Día Internacional/.test(e.label) ? "yellow" : /Teatro|Recitado|Concerto|Visita/.test(e.label) ? "purple" : "gray";
 });
 function schoolNow(){
   const parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date());
@@ -556,6 +556,9 @@ function setEvents(now=schoolNow()){
   const notices=document.getElementById("notices");notices.innerHTML="";
   // Avisos independentes das actividades do calendario.
   const activeNotices=[];
+  if(now>=new Date(2026,11,1) && now<=new Date(2026,11,21)){
+    activeNotices.push({icon:"📣",title:"21 de decembro · Último día do trimestre",text:"Notas por Abalar ás 14:00"});
+  }
   if(now<=new Date(2026,9,6)){
     activeNotices.push({icon:"📣",title:"6 de outubro de 2026",text:"Folga do ensino concertado"});
   }
@@ -594,8 +597,8 @@ function buildCalendar(now=schoolNow()){
       if(day===now.getDate()){el.classList.add("today");el.setAttribute("aria-label",`Hoxe, ${day}`);}
       const matches=allEvents.filter(e=>e.start<=date && e.finish>=date);
       el.innerHTML=`<span>${day}</span>`;
-      if(matches.some(e=>e.label==="Semana do Samaín")) el.classList.add("has-week-bar");
-      matches.filter(e=>e.label!=="Semana do Samaín").forEach(e=>{const label=document.createElement("span");label.className=`evt ${e.category}`;const abreviadas={
+      if(matches.some(e=>e.weekBar)) el.classList.add("has-week-bar");
+      matches.filter(e=>!e.weekBar).forEach(e=>{const label=document.createElement("span");label.className=`evt ${e.category}`;const abreviadas={
         "Excursión 1º e 2º · Museo do Humor de Fene":"Saída 1º–2º",
         "Excursión 3º e 4º · Casa das Ciencias da Coruña":"Saída 3º–4º",
         "Día Internacional contra a Violencia de Xénero (25N)":"25N · Igualdade",
@@ -610,7 +613,7 @@ function buildCalendar(now=schoolNow()){
     root.appendChild(el);
   }
   // Unha barra por fila para a semana, sen ocultar os eventos diarios.
-  allEvents.filter(e=>e.label==="Semana do Samaín").forEach(e=>{
+  allEvents.filter(e=>e.weekBar).forEach(e=>{
     const start=Math.max(1,e.start.getFullYear()===year && e.start.getMonth()===month ? e.day : 1);
     if(e.finish<new Date(year,month,1) || e.start>new Date(year,month,days)) return;
     const end=e.finish.getFullYear()===year && e.finish.getMonth()===month ? e.finish.getDate() : days;
@@ -618,10 +621,10 @@ function buildCalendar(now=schoolNow()){
       const cell=offset+day-1,column=cell%7;
       const length=Math.min(7-column,end-day+1);
       const bar=document.createElement("div");
-      bar.className="week-event yellow";
+      bar.className=`week-event ${e.category}`;
       bar.style.gridColumn=`${column+1} / span ${length}`;
       bar.style.gridRow=String(Math.floor(cell/7)+2);
-      bar.textContent="Semana do Samaín · 26–30 outubro";
+      bar.textContent=e.weekBar;
       root.appendChild(bar);
       day+=length;
     }
