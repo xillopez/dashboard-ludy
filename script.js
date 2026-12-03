@@ -1,7 +1,7 @@
 const dias = ["domingo","luns","martes","mércores","xoves","venres","sábado"];
 const meses = ["xaneiro","febreiro","marzo","abril","maio","xuño","xullo","agosto","setembro","outubro","novembro","decembro"];
 
-const menus = {
+const menusNovembro = {
   2:{kcal:831.626,items:["Garavanzos con acelgas", "Xurelo en salsa verde", "Patacas ao vapor con perexil", "Froita"]},
   3:{kcal:824.590,items:["Patacas á xardineira", "Albóndegas de tenreira", "Ensalada de leituga, tomate, cenoria, remolacha e millo", "Froita"]},
   4:{kcal:689.270,items:["Crema de porros", "Tortilla de cabaciña", "Tomate natural", "Iogur"]},
@@ -42,11 +42,10 @@ const allEvents = [
   {month:11,day:25,label:"Día Internacional contra a Violencia de Xénero (25N)",icon:"💜"},
 
   // DECEMBRO 2026
-  {month:12,day:2,label:"Inicio recollida alimentos",icon:"🥫"},
-  {month:12,day:11,label:"Límite Ludicol",icon:"📝"},
-  {month:12,day:14,label:"Límite postais",icon:"💌"},
-  {month:12,day:14,endDay:18,label:"Visitas do Apalpador e Papá Noel",icon:"🎅"},
-  {month:12,day:15,label:"En Galego, de película",icon:"🎬"},
+  {month:12,day:14,label:"Visita de Papá Noel",shortLabel:"Papá Noel",icon:"🎅"},
+  {month:12,day:17,label:"Visita do Apalpador",shortLabel:"Apalpador",icon:"🌰"},
+  {month:12,day:17,label:"Cinema en galego · 1º, 2º e 3º de Primaria",shortLabel:"Cinema en galego · 1º–3º",icon:"🎬"},
+  {month:12,day:18,label:"Festa de Nadal da ANPA · pola tarde",shortLabel:"Festa da ANPA · tarde",icon:"🎄"},
   {month:12,day:21,label:"Festival de Nadal",icon:"🎄"},
 
   // XANEIRO 2027
@@ -76,8 +75,23 @@ const allEvents = [
   {month:6,day:18,label:"Festival",icon:"🎉"},
   {month:6,day:21,label:"Ludylimpiadas e último día de clase",icon:"🏅"}
 ];
-// Menú ARUME de novembro de 2026.
-const menuPeriod = {year:2026, month:11};
+// Menús basais de ARUME por mes.
+const menusDecembro = {
+  1:{kcal:842.548,items:["Sopa de estreliñas", "Tortilla de cabaciña", "Tomate natural", "Froita"]},
+  2:{kcal:893.888,items:["Arroz integral con verduras e xamón iork", "Guiso de garavanzos", "Froita"]},
+  3:{kcal:914.464,items:["Crema de verduras", "Polo ao chilindrón", "Patacas asadas", "Froita"]},
+  4:{kcal:560.612,items:["Minestra salteada con dados de pataca", "Raxo de porco", "Ensalada de leituga, tomate e cenoria", "Froita"]},
+  9:{kcal:845.303,items:["Xudías con allada, pataca, ovo relado e picadillo de chourizo", "Fabas estufadas", "Froita"]},
+  10:{kcal:796.958,items:["Caldo vexetal", "Abadexo en salsa", "Leituga e remolacha", "Iogur"]},
+  11:{kcal:787.865,items:["Crema de coliflor e mazá", "Ovos cocidos con repolo, pataca e allada", "Froita"]},
+  14:{kcal:919.955,items:["Garavanzos con acelgas, espinacas e cabaza", "Pescada á romana", "Ensalada de leituga, millo e olivas", "Froita"]},
+  15:{kcal:991.904,items:["Arroz integral", "Estufado de porco", "Ensalada de leituga, tomate, millo e cenoria", "Iogur"]},
+  16:{kcal:881.941,items:["Crema de boniato e cenoria", "Tortilla de pataca", "Leituga e tomate", "Froita"]},
+  17:{kcal:693.79,items:["Sopa de piñóns", "Guiso de luras con patacas", "Froita"]},
+  18:{kcal:987.458,items:["Guiso de chícharos e cenorias con taquiños de pavo", "Lentellas con verduras", "Froita"]},
+  21:{kcal:767.099,items:["Croquetas", "Pizza", "Chocolatina"]},
+};
+const menusPorMes = {"2026-11":menusNovembro, "2026-12":menusDecembro};
 allEvents.push(
   {month:11,day:2,label:"Día non lectivo de libre elección",icon:"📅"},
   {month:12,day:7,label:"Día do Ensino",icon:"📅"},
@@ -100,7 +114,7 @@ allEvents.forEach(e=>{
   e.year = e.month >= 9 ? 2026 : 2027;
   e.start = new Date(e.year,e.month-1,e.day);
   e.finish = new Date(e.endYear || e.year,(e.endMonth || e.month)-1,e.endDay || e.day);
-  e.category = /Desfile do Samaín/.test(e.label) ? "orange" : /Excursión|Acampada/.test(e.label) ? "cyan" : /Ludylimpiadas/.test(e.label) ? "deep" : /Vendima|Samaín|Magosto|Festival|Día da|Día de Rosalía|Maios|Letras|Día do Libro|Día Internacional/.test(e.label) ? "yellow" : /Teatro|Recitado|Concerto|película|Visitas/.test(e.label) ? "purple" : "gray";
+  e.category = /Desfile do Samaín/.test(e.label) ? "orange" : /Excursión|Acampada/.test(e.label) ? "cyan" : /Ludylimpiadas/.test(e.label) ? "deep" : /Vendima|Samaín|Magosto|Festival|Festa de Nadal|Día da|Día de Rosalía|Maios|Letras|Día do Libro|Día Internacional/.test(e.label) ? "yellow" : /Teatro|Recitado|Concerto|Cinema|Visita/.test(e.label) ? "purple" : "gray";
 });
 function schoolNow(){
   const parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date());
@@ -126,15 +140,16 @@ document.getElementById("hora").textContent =
   document.getElementById("data").textContent=`${dias[now.getDay()]}, ${now.getDate()} de ${meses[now.getMonth()]} de ${now.getFullYear()}`;
 }
 function setMenu(now=schoolNow()){
-  const sameMonth=now.getFullYear()===menuPeriod.year && now.getMonth()+1===menuPeriod.month;
-  const data=sameMonth ? menus[now.getDate()] : null;
+  const year=now.getFullYear(),month=now.getMonth()+1,day=now.getDate();
+  const data=menusPorMes[`${year}-${month}`]?.[day];
+  const noComedorDecembro=year===2026 && month===12 && (day===7 || day===8 || day>=22);
   document.getElementById("menu-dia-num").textContent=now.getDate();
   document.getElementById("menu-mes").textContent=meses[now.getMonth()].toUpperCase();
   document.getElementById("menu-data").textContent=`${dias[now.getDay()]}, ${now.getDate()} de ${meses[now.getMonth()]}`;
   const ul=document.getElementById("menu-list");
   ul.innerHTML="";
   const weekend=now.getDay()===0 || now.getDay()===6;
-  const items=data ? data.items : [weekend ? "Hoxe non hai servizo de comedor." : "Menú de hoxe pendente de actualizar."];
+  const items=data ? data.items : [weekend || noComedorDecembro ? "Hoxe non hai servizo de comedor." : "Menú de hoxe pendente de actualizar."];
   items.forEach(item=>{const li=document.createElement("li");li.textContent=item;ul.appendChild(li);});
   const nutrition=document.getElementById("nutrition");
   nutrition.hidden=!data || !data.kcal;
@@ -191,7 +206,7 @@ function buildCalendar(now=schoolNow()){
       const matches=allEvents.filter(e=>e.start<=date && e.finish>=date);
       el.innerHTML=`<span>${day}</span>`;
       if(matches.some(e=>e.label==="Semana do Samaín")) el.classList.add("has-week-bar");
-      matches.filter(e=>e.label!=="Semana do Samaín").forEach(e=>{const label=document.createElement("span");label.className=`evt ${e.category}`;label.textContent=e.label;el.appendChild(label);});
+      matches.filter(e=>e.label!=="Semana do Samaín").forEach(e=>{const label=document.createElement("span");label.className=`evt ${e.category}`;label.textContent=e.shortLabel||e.label;label.title=e.label;el.appendChild(label);});
     }
     root.appendChild(el);
   }
