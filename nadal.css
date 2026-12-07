@@ -1,0 +1,150 @@
+body.nadal-2026 {
+  background: linear-gradient(145deg, #123f3b, #1d5c50 52%, #183f4e);
+}
+
+.nadal-cabeceira {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  min-width: 0;
+  color: #174b3e;
+}
+
+.nadal-selo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(18px, 2.4vw, 37px);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.nadal-selo small {
+  display: block;
+  margin-top: 5px;
+  font-size: clamp(11px, 1.15vw, 16px);
+  line-height: 1.15;
+}
+
+/* O gorro, a barba e a chaqueta do carboeiro. */
+.nadal-apalpador {
+  position: relative;
+  flex: 0 0 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 112%, #435a37 0 42%, #f8e9c4 43%);
+}
+
+.nadal-apalpador::before {
+  content: "";
+  position: absolute;
+  inset: 12px 10px 6px;
+  border-radius: 42% 42% 55% 55%;
+  background: radial-gradient(circle at 36% 42%, #463025 0 1px, transparent 2px),
+    radial-gradient(circle at 64% 42%, #463025 0 1px, transparent 2px),
+    linear-gradient(#f0b185 0 58%, #ad4f2c 60%);
+}
+
+.nadal-apalpador::after {
+  content: "";
+  position: absolute;
+  inset: 5px 8px auto;
+  height: 13px;
+  border-radius: 65% 45% 21% 20%;
+  background: #654139;
+  transform: rotate(-8deg);
+}
+
+.nadal-apalpador i {
+  position: absolute;
+  inset: 25px 19px auto;
+  height: 5px;
+  border-radius: 50%;
+  background: #e69b71;
+}
+
+.nadal-musica {
+  background: #174b3e;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nadal-luces, .nadal-neve, .nadal-sorpresa {
+  position: fixed;
+  pointer-events: none;
+}
+
+.nadal-luces {
+  inset: 1px 5% auto;
+  z-index: 31;
+  display: flex;
+  justify-content: space-between;
+}
+
+.nadal-luces i {
+  width: 7px;
+  height: 9px;
+  border-radius: 25% 25% 70% 70%;
+  color: #ffd777;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  animation: nadal-lume 3.8s ease-in-out infinite alternate;
+}
+
+.nadal-luces i:nth-child(3n + 1) { color: #ff8e83; animation-delay: -2s; }
+.nadal-luces i:nth-child(3n + 2) { color: #91e8bd; animation-delay: -1s; }
+
+.nadal-neve {
+  z-index: 30;
+  inset: 0;
+  overflow: hidden;
+}
+
+.nadal-neve i {
+  position: absolute;
+  top: -10px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  opacity: .7;
+  box-shadow: 0 0 2px #356c7d;
+  animation: nadal-caer linear infinite;
+}
+
+.nadal-sorpresa:not([hidden]) {
+  z-index: 45;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #10262077;
+}
+
+.nadal-sorpresa > div {
+  padding: 24px 44px;
+  margin: 14px;
+  background: #174b3e;
+  color: #fff3d4;
+  border: 2px solid #ffd777;
+  border-radius: 26px;
+  text-align: center;
+  animation: nadal-aparecer .6s ease-out both;
+}
+
+.nadal-sorpresa span { display: block; font-size: clamp(56px, 10vw, 136px); }
+.nadal-sorpresa strong { display: block; font-size: clamp(24px, 4vw, 58px); }
+
+@keyframes nadal-caer { to { transform: translate(35px, calc(100vh + 20px)); } }
+@keyframes nadal-lume { to { opacity: .55; } }
+@keyframes nadal-aparecer { from { opacity: 0; transform: translateY(36px) scale(.8); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nadal-neve { display: none; }
+  .nadal-luces i, .nadal-sorpresa > div { animation: none; }
+}

@@ -337,6 +337,7 @@ h1 {font-size:clamp(25px,2.7vw,37px);line-height:1.02}
 }
 
 </style>
+<link rel="stylesheet" href="nadal.css">
 </head>
 <body>
 <div class="screen">
@@ -851,5 +852,6 @@ setInterval(loadWeather,30*60*1000);
   const test=document.createElement('button');test.id='sam-test';test.textContent='👻 PROBAR EFECTO';test.style.cssText='position:fixed;bottom:58px;right:14px;z-index:80;background:#ffb34f;color:#24152d;border:0;border-radius:12px;padding:12px 18px;font-weight:900;cursor:pointer;display:none';document.body.append(test);if(activo())test.style.display='block';test.addEventListener('click',()=>lanzar(Math.floor(Math.random()*escenas.length)));document.addEventListener('keydown',e=>{if(activo()&&e.key.toLowerCase()==='s')lanzar(Math.floor(Math.random()*escenas.length))});
 })();
 </script>
+<script src="nadal.js" defer></script>
 </body>
 </html>
