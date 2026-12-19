@@ -53,13 +53,47 @@
     @keyframes nadal-confeti {to {transform:translate(50px,calc(100vh + 60px)) rotate(420deg)}}
     .nadal-proba {font:inherit;font-size:12px;font-weight:700;border:1px solid #174b3e;color:#174b3e;border-radius:7px;background:white;padding:5px 8px;cursor:pointer}
     .nadal-botons {display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
-    @media(prefers-reduced-motion:reduce){.nadal-confeti{display:none}}
+    /* Cabeceira compacta: o panel real ten só dúas columnas de ancho. */
+    body.nadal-2026 .screen>header {grid-template-columns:minmax(0,1.15fr) minmax(0,.78fr) minmax(0,.95fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:8px;align-items:center}
+    body.nadal-2026 .screen>header .brand {min-width:0;gap:8px}
+    body.nadal-2026 .screen>header .brand h1 {font-size:clamp(20px,2.4vw,36px);line-height:1.04}
+    body.nadal-2026 .screen>header .brand p {font-size:clamp(10px,1vw,17px)}
+    body.nadal-2026 .screen>header .brand .logo {width:clamp(40px,4.2vw,76px);height:auto;max-height:76px}
+    body.nadal-2026 .screen>header #hora {font-size:clamp(32px,4.1vw,68px)}
+    body.nadal-2026 .screen>header #data {font-size:clamp(11px,1.2vw,19px);line-height:1.15}
+    body.nadal-2026 .nadal-cabeceira {height:auto;max-height:100%;min-width:0;gap:5px;text-align:right}
+    body.nadal-2026 .nadal-apalpador {flex-basis:36px;height:36px}
+    body.nadal-2026 .nadal-selo {font-size:clamp(16px,1.9vw,30px)!important}
+    body.nadal-fin .screen>header {background:linear-gradient(110deg,#12483c,#0d322b)!important;border:2px solid #eac465}
+    body.nadal-fin .screen>header .brand h1,body.nadal-fin .screen>header #hora {color:#fff3cb!important}
+    body.nadal-fin .screen>header .brand p,body.nadal-fin .screen>header #data {color:#f5e3c1!important}
+    body.nadal-fin .screen>header .brand .logo {background:#fffaf0;border-radius:12px;padding:3px}
+    body.nadal-fin .nadal-selo {color:#ffdc81!important}
+    body.nadal-fin .nadal-selo small {color:#fff5da!important}
+    body.nadal-fin .nadal-musica,body.nadal-fin .nadal-proba {background:#fff1c8;color:#184639;border:0}
+    body.nadal-fin .card:not(.extraescolares-tv) {border:2px solid #d5af59!important}
+    body.nadal-fin .card h2 {color:#155344!important}
+    body.nadal-fin .weather {background:linear-gradient(145deg,#134a41,#287a5c)!important}
+    body.nadal-fin .weather h2 {color:#fff7d9!important}
+    body.nadal-fin .extraescolares-tv {position:relative;overflow:hidden;padding:0!important;border:2px solid #f1c96a!important;background:#963d48!important;color:#fff4d5}
+    body.nadal-fin .extraescolares-tv>*:not(.nadal-festa-card) {display:none!important}
+    .nadal-festa-card {display:none}
+    body.nadal-fin .nadal-festa-card {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(8px,1.2vw,20px);gap:clamp(3px,.5vw,9px);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#d98d58 0%,transparent 62%),linear-gradient(145deg,#a13c49,#671d36);isolation:isolate}
+    .nadal-festa-card::before,.nadal-festa-card::after {content:"✦";position:absolute;color:#ffd880;font-size:clamp(27px,4vw,65px);opacity:.45;z-index:-1;animation:nadal-lume 3s ease-in-out infinite alternate}
+    .nadal-festa-card::before {left:4%;top:5%}.nadal-festa-card::after {right:4%;bottom:3%;animation-delay:-1.6s}
+    .nadal-festa-card .festa-data {font-size:clamp(11px,1vw,17px);font-weight:900;letter-spacing:.075em;color:#ffe4a3;text-transform:uppercase}
+    .nadal-festa-card .festa-icon {font-size:clamp(25px,4.2vh,58px);line-height:1;letter-spacing:.16em;color:#ffdd85}
+    .nadal-festa-card .festa-titulo {font-weight:950;font-size:clamp(25px,3vw,49px);line-height:.98;color:#fff6d8;text-shadow:0 3px 15px #48162966}
+    .nadal-festa-card .festa-texto {font-weight:800;font-size:clamp(13px,1.45vw,23px);line-height:1.12;color:#fff2d6}
+    .nadal-festa-card .festa-linha {width:70%;height:2px;background:linear-gradient(90deg,transparent,#ffd675,transparent)}
+    @media(max-width:1100px){body.nadal-2026 .screen>header {padding-inline:6px;gap:5px}body.nadal-2026 .nadal-selo {gap:4px}body.nadal-2026 .nadal-estrela {display:none!important}body.nadal-2026 .nadal-botons {gap:3px}body.nadal-2026 .nadal-musica,body.nadal-2026 .nadal-proba {font-size:10px;padding:4px 5px}}
+    @media(prefers-reduced-motion:reduce){.nadal-confeti{display:none}.nadal-festa-card::before,.nadal-festa-card::after{animation:none}}
   `;
   document.head.append(estilo);
 
   let panel, cabeceira, sorpresa, musica, audio, temporizador, selo, botons, botonProba;
   let quereMusica = false, ultimaEscena = '', modoEspecial = false, indiceProba = 0;
-  let sonAta = 0;
+  let sonAta = 0, festaCard = null;
   function nota(n, t, dur = .32, vol = .08, tipo = 'sine') {
     const osc = audio.createOscillator(), gain = audio.createGain();
     osc.type=tipo; osc.frequency.value=440*2**((n-69)/12);
@@ -162,6 +196,12 @@
       botonProba.addEventListener('click',()=>{lanzar([...despedida.values()][indiceProba++%despedida.size],true);});botons.append(botonProba);
     }
     document.querySelector('.screen > header').append(cabeceira);
+    const lateral=document.querySelector('.extraescolares-tv');
+    if(lateral){
+      festaCard=document.createElement('div');festaCard.className='nadal-festa-card';
+      festaCard.innerHTML='<div class="festa-data">Luns 21 de decembro · Festival de Nadal</div><div class="festa-icon" aria-hidden="true">✦ ♫ ✦</div><div class="festa-titulo">Arrolos e<br>soños</div><div class="festa-linha"></div><div class="festa-texto">Feliz fin de trimestre!</div>';
+      lateral.append(festaCard);
+    }
     document.body.append(panel);document.body.classList.add('nadal-2026');
   }
   function tema(especialActivo,hora){
@@ -169,14 +209,15 @@
     document.body.classList.toggle('nadal-fin',especialActivo);
     const texto=selo.querySelector('.nadal-texto-selo');
     const remate=!proba&&hora>='14:00';
-    const titulo=especialActivo?(remate?'Felices vacacións!':'Bo Nadal!'):'Bo Nadal!';
-    const subtitulo=especialActivo?(remate?'Feliz 2027 · Colexio Ludy':'Arrolos e soños · Feliz fin de trimestre'):'O Apalpador · Colexio Ludy';
+    const titulo=especialActivo?(remate?'Felices vacacións!':'Feliz fin de trimestre!'):'Bo Nadal!';
+    const subtitulo=especialActivo?(remate?'Bo Nadal e feliz 2027!':'21 de decembro · Bo Nadal!'):'O Apalpador · Colexio Ludy';
+    if(festaCard){const msg=festaCard.querySelector('.festa-texto');const wanted=remate?'Bo Nadal e feliz 2027!':'Feliz fin de trimestre!';if(msg.textContent!==wanted)msg.textContent=wanted;}
     if(texto.firstChild?.nodeValue!==titulo)texto.firstChild.nodeValue=titulo;
     if(texto.querySelector('small').textContent!==subtitulo)texto.querySelector('small').textContent=subtitulo;
   }
   function retirar(){
     clearTimeout(temporizador);
-    panel.remove();cabeceira.remove();document.body.classList.remove('nadal-2026','nadal-fin');
+    panel.remove();cabeceira.remove();if(festaCard){festaCard.remove();festaCard=null;}document.body.classList.remove('nadal-2026','nadal-fin');
     panel=cabeceira=sorpresa=musica=selo=botons=botonProba=null;quereMusica=false;sonAta=0;
     if(audio){audio.close().catch(()=>{});audio=null;}
   }
